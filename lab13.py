@@ -15,7 +15,6 @@ class HashTableLinearProbing:
     def insert(self, key):  # обьявления нового слова
         index = self._hash_function(key)  # первичный индекс для слова
         start_index = index  # начальный индекс, чтобы отследить полный круг по таблице
-
         while self.table[index] is not None:  # поиск свободной ячейки
             if self.table[index] == key:
                 return
@@ -23,7 +22,6 @@ class HashTableLinearProbing:
             if index == start_index:
                 print(f"Таблица переполнена. Слово '{key}' не добавлено.")
                 return
-
         self.table[index] = key
 
     def save_to_file(self, filename):  # сохранение готовой таблицы в текстовый файл
@@ -33,7 +31,6 @@ class HashTableLinearProbing:
                 val = item if item is not None else "[Пусто]"
                 f.write(f"{i:<6} | {val}\n")  # выравнивание индекса по левому краю
 
-
 def read_words_from_file(filename):  # чтение и очистка слов из исходного файла
     with open(filename, 'r', encoding='utf-8') as f:
         text = f.read().lower()
@@ -42,17 +39,13 @@ def read_words_from_file(filename):  # чтение и очистка слов �
 
 input_file = "input.txt"
 output_file = "output_lab13.txt"
-
 try:
     words = read_words_from_file(input_file)
     unique_words_count = len(set(words))  # количество уникальных слов с помощью множества set
-        
     table_size = max(10, int(unique_words_count * 1.5))  # размер таблицы с запасом в 50%
-        
     ht = HashTableLinearProbing(table_size)  # объект хеш-таблицы нужного размера
     for word in words:
         ht.insert(word)
-
     ht.save_to_file(output_file)
     print(f"Хеш-таблица сохранена в '{output_file}'.")
 except FileNotFoundError:  # входной файл отсутствует в папке
