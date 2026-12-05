@@ -5,7 +5,7 @@ class HashTableLinearProbing:
         self.size = size
         self.table = [None] * size
 
-    def _hash_function(self, key):  # вычисления индекса ячейки для переданного слова
+    def _hash_function(self, key):  # полиномиальная хеш-функция и вычисления индекса ячейки для переданного слова
         hash_val = 0
         p = 31  # простое число-множитель для равномерного распределения хешей
         for char in key:  # перебор букв в слове
