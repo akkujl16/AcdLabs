@@ -55,7 +55,7 @@ class SinglyLinkedList:  # класс односвязного списка
         while current:  # все значения в обычный список для красивого вывода
             elements.append(str(current.data))
             current = current.next
-        print(" - ".join(elements) if elements else "Список пуст")
+        print(" <-> ".join(elements) if elements else "Список пуст")
 
 sll = SinglyLinkedList()
 print("Введите вещественные числа (для завершения 'stop'):")
